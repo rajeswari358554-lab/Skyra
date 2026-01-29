@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyra | Premium Weather Experience</title>
+    <meta name="description"
+        content="Get real-time weather updates with Skyra. A sleek, responsive, and accurate weather forecasting application.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="loading">
+    <div class="background-overlay"></div>
+
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <i data-lucide="cloud-sun" class="logo-icon"></i>
+                <h1>Skyra</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                <button id="search-btn" aria-label="Search">
+                    <i data-lucide="search"></i>
+                </button>
+                <button id="geo-btn" aria-label="Current Location">
+                    <i data-lucide="map-pin"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="current-weather-card" id="current-weather">
+            <div class="weather-main">
+                <div class="weather-info">
+                    <h2 id="city-name">Detecting location...</h2>
+                    <p id="current-date"></p>
+                    <div class="temp-container">
+                        <span id="temperature">--</span><span class="unit">°C</span>
+                    </div>
+                    <p id="weather-description">--</p>
+                </div>
+                <div class="weather-visual">
+                    <div id="weather-icon-container">
+                        <!-- Dynamic icon here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-details">
+                <div class="detail-item">
+                    <i data-lucide="droplets"></i>
+                    <div class="detail-text">
+                        <span>Humidity</span>
+                        <strong id="humidity">--%</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i data-lucide="wind"></i>
+                    <div class="detail-text">
+                        <span>Wind Speed</span>
+                        <strong id="wind-speed">-- km/h</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i data-lucide="thermometer"></i>
+                    <div class="detail-text">
+                        <span>Feels Like</span>
+                        <strong id="feels-like">--°C</strong>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i data-lucide="eye"></i>
+                    <div class="detail-text">
+                        <span>Visibility</span>
+                        <strong id="visibility">-- km</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="forecast-section">
+            <h3>5-Day Forecast</h3>
+            <div class="forecast-container" id="forecast-container">
+                <!-- Forecast items will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
